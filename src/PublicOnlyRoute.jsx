@@ -5,7 +5,7 @@ function PublicOnlyRoute (){
     const {user} = useAuth()
     const location = useLocation()
     const from = location.state?.from?.pathname || '/movies';
-    if (user ) 
+    if (user) 
         return <Navigate to = {from} replace/>;
     return(
         <Outlet/>

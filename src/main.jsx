@@ -11,7 +11,10 @@ import Login from './Login.jsx'
 import PublicOnlyRoute from './PublicOnlyRoute.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import { AuthProvider } from './auth.jsx';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
+const queryClient = new QueryClient()
 
 const router = createBrowserRouter([
   {
@@ -28,8 +31,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <QueryClientProvider client={queryClient} >
     <AuthProvider>
     <RouterProvider router={router} />
     </AuthProvider>
+    </QueryClientProvider>
   </StrictMode>,
 )
